@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 1680px; height: 836px; overflow: hidden; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="836" viewBox="0 0 1680 836">
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M1,1 L10,5.5 L1,10 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M1,1 L10,5.5 L1,10 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M1,1 L10,5.5 L1,10 Z" fill="#0f766e"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1680" height="836" fill="#ffffff"/>
+
+  <!-- Encabezado -->
+  <text x="40" y="42" font-size="26" font-weight="800" fill="#1e3a5f">Arquitectura Unificada del Flujo de Datos · QuickTrack (BDY0101 — EFT)</text>
+  <text x="40" y="68" font-size="16" fill="#475569">Integración de capa transaccional/API (EP2 · MongoDB Atlas) y capa analítica cloud/BI (EP3 + EFT · Cosmos DB, ADF, Python, Power Query y Power BI)</text>
+
+  <!-- Bandas de etapas -->
+  <g font-size="16" font-weight="700" fill="#1e3a5f">
+    <rect x="40" y="88" width="350" height="36" rx="8" fill="#e2ecf8"/>
+    <text x="215" y="112" text-anchor="middle">1. FUENTE NoSQL (IE3)</text>
+
+    <rect x="415" y="88" width="390" height="36" rx="8" fill="#e2ecf8"/>
+    <text x="610" y="112" text-anchor="middle">2. EXTRACCIÓN Y SERVICIOS API (IE4–IE7)</text>
+
+    <rect x="830" y="88" width="390" height="36" rx="8" fill="#e2ecf8"/>
+    <text x="1025" y="112" text-anchor="middle">3. TRANSFORMACIÓN ETL / ELT (IE8, IE10)</text>
+
+    <rect x="1245" y="88" width="395" height="36" rx="8" fill="#e2ecf8"/>
+    <text x="1442" y="112" text-anchor="middle">4. CARGA Y VISUALIZACIÓN BI (IE9, IE11–IE14)</text>
+  </g>
+
+  <!-- Contenedor Banda A: Capa Transaccional (EP2) -->
+  <rect x="30" y="138" width="1620" height="258" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="44" y="148" width="340" height="24" rx="6" fill="#0f766e"/>
+  <text x="214" y="165" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">CAPA OPERATIVA Y TRANSACCIONAL (EP2)</text>
+
+  <!-- Caja A1: MongoDB Atlas -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="184" width="340" height="196" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="214" y="214" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">MongoDB Atlas (M0)</text>
+    <text x="214" y="238" font-size="14" font-weight="600" fill="#0f766e" text-anchor="middle">Clúster Replica Set · AWS sa-east-1</text>
+    <text x="214" y="264" font-size="14" fill="#334155" text-anchor="middle">Base QuickTrack · 5 colecciones × 100 docs</text>
+    <text x="214" y="286" font-size="14" fill="#334155" text-anchor="middle">clientes · rutas · ordenes · seguimiento · val.</text>
+    <text x="214" y="310" font-size="13.5" fill="#475569" text-anchor="middle">Validación $jsonSchema (strict / error)</text>
+    <text x="214" y="332" font-size="12.5" fill="#475569" text-anchor="middle">Índices ESR/únicos: ux_correo · ix_zona_estado_total</text>
+    <text x="214" y="354" font-size="13" fill="#64748b" text-anchor="middle">SCRAM · Network Access · writeConcern: majority</text>
+  </g>
+
+  <!-- Caja A2: API REST Flask + CRUD -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="184" width="372" height="196" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="610" y="214" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">API REST Flask + PyMongo</text>
+    <text x="610" y="238" font-size="14" font-weight="600" fill="#0f766e" text-anchor="middle">app.py · servicio.py · 03_crud.py</text>
+    <text x="610" y="264" font-size="14" fill="#334155" text-anchor="middle">CRUD completo con transacciones multi-doc</text>
+    <text x="610" y="286" font-size="14" fill="#334155" text-anchor="middle">Control optimista y borrado en cascada</text>
+    <text x="610" y="310" font-size="13.5" fill="#475569" text-anchor="middle">9 endpoints: /health · /ordenes · /kpis/zonas</text>
+    <text x="610" y="332" font-size="13.5" fill="#475569" text-anchor="middle">Trazabilidad X-Request-ID · logs/quicktrack.log</text>
+    <text x="610" y="354" font-size="13" fill="#64748b" text-anchor="middle">Validado con Postman Runner (20/20 tests OK)</text>
+  </g>
+
+  <!-- Caja A3: Consultas y Exportación PyMongo -->
+  <g filter="url(#shadow)">
+    <rect x="838" y="184" width="374" height="196" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="1025" y="214" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">Consultas y Puente Python</text>
+    <text x="1025" y="238" font-size="14" font-weight="600" fill="#0f766e" text-anchor="middle">02_consultas.py · 04_rendimiento.py · 06_exportar</text>
+    <text x="1025" y="264" font-size="14" fill="#334155" text-anchor="middle">8 consultas de negocio (C1–C8) → resultados/*.csv</text>
+    <text x="1025" y="286" font-size="14" fill="#334155" text-anchor="middle">Agregaciones: $lookup · $filter · $dateDiff · $group</text>
+    <text x="1025" y="310" font-size="13.5" fill="#475569" text-anchor="middle">explain() 20k docs: IXSCAN 1 ms (-99,8 % docs)</text>
+    <text x="1025" y="332" font-size="13.5" fill="#475569" text-anchor="middle">06_exportar_powerbi.py → quicktrack_powerbi.xlsx</text>
+    <text x="1025" y="354" font-size="13" fill="#64748b" text-anchor="middle">Corrección de 72 seguimientos y 81 órdenes</text>
+  </g>
+
+  <!-- Flechas Banda A -->
+  <g stroke="#0f766e" stroke-width="2.8" fill="none" marker-end="url(#arrowTeal)">
+    <line x1="384" y1="282" x2="420" y2="282"/>
+    <line x1="796" y1="282" x2="834" y2="282"/>
+  </g>
+
+  <!-- Contenedor Banda B: Capa Analítica Cloud (EP3 + EFT) -->
+  <rect x="30" y="428" width="1620" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="44" y="438" width="380" height="24" rx="6" fill="#1d4ed8"/>
+  <text x="234" y="455" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">CAPA ANALÍTICA CLOUD, ETL Y BI (EP3 + EFT)</text>
+
+  <!-- Caja B1: Azure Cosmos DB -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="474" width="340" height="196" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="214" y="504" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">Azure Cosmos DB for NoSQL</text>
+    <text x="214" y="528" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="middle">Modo Serverless · Brazil South</text>
+    <text x="214" y="554" font-size="14" fill="#334155" text-anchor="middle">Bases: quicktrack / quicktrack_shared</text>
+    <text x="214" y="576" font-size="14" fill="#334155" text-anchor="middle">Carga idempotente: cargar_cosmos.py (_id → id)</text>
+    <text x="214" y="600" font-size="13.5" fill="#475569" text-anchor="middle">5 contenedores × 100 docs con claves de partición:</text>
+    <text x="214" y="622" font-size="13.5" fill="#475569" text-anchor="middle">/pais · /zona · /ruta_id · /orden_id</text>
+    <text x="214" y="646" font-size="13" fill="#64748b" text-anchor="middle">Mismo anexo Forma B (500 documentos JSON)</text>
+  </g>
+
+  <!-- Caja B2: Azure Data Factory -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="474" width="372" height="196" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="610" y="504" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">Azure Data Factory (ADF)</text>
+    <text x="610" y="528" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="middle">PL_ETL_QuickTrack_Tactico / Operacional</text>
+    <text x="610" y="554" font-size="14" fill="#334155" text-anchor="middle">Linked Services: Cosmos DB → Blob Storage</text>
+    <text x="610" y="576" font-size="14" fill="#334155" text-anchor="middle">Consultas SQL en origen (estilo ELT):</text>
+    <text x="610" y="600" font-size="13.5" fill="#475569" text-anchor="middle">Proyección + aplanamiento JOIN h IN s.historial</text>
+    <text x="610" y="622" font-size="13.5" fill="#475569" text-anchor="middle">Filas: 100 órd. · 100 rutas · 302 seg. · 100 val. · 100 cli.</text>
+    <text x="610" y="646" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">Automatización: Schedule Trigger TR_Diario_QuickTrack_0800</text>
+  </g>
+
+  <!-- Caja B3: Transformación ETL Python + Power Query -->
+  <g filter="url(#shadow)">
+    <rect x="838" y="474" width="374" height="196" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="1025" y="504" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">Transformación ETL (RICE)</text>
+    <text x="1025" y="528" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="middle">Python (pandas / stdlib) + Power Query</text>
+    <text x="1025" y="554" font-size="14" fill="#334155" text-anchor="middle">Selección de atributos con matriz RICE</text>
+    <text x="1025" y="576" font-size="14" fill="#334155" text-anchor="middle">Limpieza (0 dup/nulos), tipos y normalización</text>
+    <text x="1025" y="600" font-size="13.5" fill="#475569" text-anchor="middle">Derivados: cancelada, ingreso_perdido, tramo,</text>
+    <text x="1025" y="622" font-size="13.5" fill="#475569" text-anchor="middle">prioridad_operacional, tipo_cliente (Empresa/Persona)</text>
+    <text x="1025" y="646" font-size="13" fill="#64748b" text-anchor="middle">Adaptación es-CL: montos en centavos enteros</text>
+  </g>
+
+  <!-- Almacenamiento intermedio Blob + OneDrive -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="688" width="788" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text x="818" y="712" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Almacenamiento Intermedio: Azure Blob Storage (salida-etl/*.json) + OneDrive / SharePoint</text>
+    <text x="818" y="734" font-size="13" fill="#334155" text-anchor="middle">tactico_ordenes.csv · operacional_ordenes (JSON/PQ) · estrategico_clientes.csv · tactico_ordenes_onedrive.xlsx</text>
+  </g>
+
+  <!-- Caja Unificada Derecha: Power BI (abarca ambas capas!) -->
+  <g filter="url(#shadow)">
+    <rect x="1254" y="184" width="378" height="562" rx="14" fill="#ffffff" stroke="#1e3a5f" stroke-width="3"/>
+    <rect x="1254" y="184" width="378" height="56" rx="12" fill="#1e3a5f"/>
+    <rect x="1254" y="220" width="378" height="20" fill="#1e3a5f"/>
+    <text x="1443" y="218" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">Microsoft Power BI</text>
+    <text x="1443" y="264" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">Power BI Service (web) + Power BI Desktop</text>
+    <text x="1443" y="286" font-size="13.5" fill="#475569" text-anchor="middle">Modelo Semántico + Medidas DAX (ALL, SUMX, DIVIDE)</text>
+    <text x="1443" y="308" font-size="13.5" font-weight="700" fill="#0f766e" text-anchor="middle">Actualización programada desde nube (IE14)</text>
+
+    <!-- Sub-card 1: Táctico -->
+    <rect x="1274" y="330" width="338" height="122" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="1290" y="354" font-size="14.5" font-weight="800" fill="#0369a1">1. Vista Táctica · Álvaro Uribe</text>
+    <text x="1290" y="376" font-size="13" fill="#1e293b">4 KPIs · 8 medidas DAX · 4 visuales + 2 filtros</text>
+    <text x="1290" y="396" font-size="13" fill="#334155">23,0 % cancelación · $2.672.017 perdidos</text>
+    <text x="1290" y="416" font-size="13" fill="#334155">Centro (47,1 %) + Norte (36,4 %) = 72 % pérdida</text>
+    <text x="1290" y="436" font-size="12.5" fill="#475569">La distancia no explica las cancelaciones</text>
+
+    <!-- Sub-card 2: Operacional -->
+    <rect x="1274" y="466" width="338" height="122" rx="10" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+    <text x="1290" y="490" font-size="14.5" font-weight="800" fill="#a16207">2. Vista Operacional · Nicolás Mansilla</text>
+    <text x="1290" y="512" font-size="13" fill="#1e293b">Power Query + tarjetas KPI + tabla + gráfico zona</text>
+    <text x="1290" y="532" font-size="13" fill="#334155">49/100 órdenes prioritarias (puntaje ≤ 2 o reclamo)</text>
+    <text x="1290" y="552" font-size="13" fill="#334155">Puntaje prom.: 3,07/5 (2,12 en prioritarias)</text>
+    <text x="1290" y="572" font-size="12.5" fill="#475569">Prioriza revisión diaria en atención al cliente</text>
+
+    <!-- Sub-card 3: Estratégico -->
+    <rect x="1274" y="602" width="338" height="124" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="1290" y="626" font-size="14.5" font-weight="800" fill="#15803d">3. Vista Estratégica · Génesis Montero</text>
+    <text x="1290" y="648" font-size="13" fill="#1e293b">4 KPIs · DAX · Empresa vs. Persona (2022–2024)</text>
+    <text x="1290" y="668" font-size="13" fill="#334155">Persona: 58 órd., $5,31 M efectivo, 19,0 % canc.</text>
+    <text x="1290" y="688" font-size="13" fill="#334155">Empresa: 42 órd., 28,6 % canc. (41,2 % en 2023)</text>
+    <text x="1290" y="708" font-size="12.5" fill="#475569">Oriente (7,7 %) y Poniente (9,1 %) para expandir</text>
+  </g>
+
+  <!-- Flechas Banda B y conexión a Power BI -->
+  <g stroke="#1d4ed8" stroke-width="2.8" fill="none" marker-end="url(#arrowBlue)">
+    <line x1="384" y1="572" x2="420" y2="572"/>
+    <line x1="796" y1="572" x2="834" y2="572"/>
+    <line x1="1212" y1="572" x2="1250" y2="572"/>
+  </g>
+  <!-- Flecha Banda A -> Power BI -->
+  <g stroke="#0f766e" stroke-width="2.8" fill="none" marker-end="url(#arrowTeal)">
+    <line x1="1212" y1="282" x2="1250" y2="282"/>
+  </g>
+  <!-- Flechas verticales hacia/desde almacenamiento intermedio -->
+  <g stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <line x1="610" y1="670" x2="610" y2="684"/>
+    <line x1="1025" y1="688" x2="1025" y2="674"/>
+    <line x1="1212" y1="717" x2="1250" y2="717"/>
+  </g>
+  <!-- Relación mismos datos entre Mongo y Cosmos -->
+  <g stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" fill="none">
+    <line x1="214" y1="380" x2="214" y2="438"/>
+  </g>
+  <rect x="110" y="399" width="208" height="22" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="214" y="414" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">Mismo dataset Forma B (500 docs)</text>
+
+  <!-- Pie explicativo -->
+  <rect x="30" y="776" width="1620" height="42" rx="8" fill="#f1f5f9"/>
+  <text x="840" y="802" font-size="14.5" fill="#334155" text-anchor="middle">
+    <tspan font-weight="700" fill="#1e3a5f">Enfoque híbrido ELT + ETL:</tspan>
+    proyección y aplanamiento (JOIN … IN / $lookup) dentro del motor NoSQL · limpieza, reglas RICE y centavos en Python/Power Query · consumo interactivo y automatizado en Power BI.
+  </text>
+</svg>
+</body>
+</html>
