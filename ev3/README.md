@@ -43,4 +43,7 @@ Para probar la transformación sin Azure: `python tactico/transformar_tactico.py
 
 ## Preguntas de los otros integrantes
 
-_Pendiente: Nicolas Mansilla y Genesis Montero agregan aquí su pregunta, su tabla RICE y sus evidencias._
+- **Pregunta operacional (Nicolás Mansilla):** [`operacional/README.md`](operacional/README.md) · [`operacional/PREGUNTA_OPERACIONAL.md`](operacional/PREGUNTA_OPERACIONAL.md) · Power BI: [`operacional/paquete_powerbi/Operacional QuickTrack.pbix`](operacional/paquete_powerbi/Operacional%20QuickTrack.pbix).
+- **Pregunta estratégica (Génesis Montero):** [`estrategico/README_estrategico.md`](estrategico/README_estrategico.md) · [`estrategico/PREGUNTA_ESTRATEGICA.md`](estrategico/PREGUNTA_ESTRATEGICA.md) · CSV: [`estrategico/out/powerbi/estrategico_clientes.csv`](estrategico/out/powerbi/estrategico_clientes.csv).
+
+> **Evaluación Final Transversal (EFT):** la consolidación final (arquitectura unificada EP2+EP3, automatización `IE14`, informe final y líneas de tiempo) está en [`../eft/`](../eft/README.md).
