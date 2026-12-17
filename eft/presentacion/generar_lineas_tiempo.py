@@ -250,7 +250,7 @@ HTML_TMPL = """<!doctype html>
 
   <div class="footer">
     <span>Repositorio: https://github.com/Unknumb/quicktrack-nosql-ev2</span>
-    <span>Presentación individual · Máximo 6 minutos · Duoc UC · Diciembre 2026</span>
+    <span>BDY0101 · Evaluación Final Transversal · Duoc UC · Diciembre 2026</span>
   </div>
 </div>
 </body>
