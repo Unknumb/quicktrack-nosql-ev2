@@ -147,7 +147,8 @@ def add_header(slide, kicker, title, slide_num, total_slides=9, ie_badge=""):
 
 
 def set_notes(slide, text):
-    slide.notes_slide.notes_text_frame.text = text
+    # Notas del orador omitidas en el PPT final por solicitud del expositor
+    return
 
 
 def build():
